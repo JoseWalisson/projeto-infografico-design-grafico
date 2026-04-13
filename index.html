@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadeia de Produção Gráfica</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+footer {
+  margin-top: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 900px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.image-box {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.image-box img {
+  width: 100%;
+  border-radius: 8px;
+  transition: opacity 0.4s ease;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  background-color: #333;
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>Cadeia de Produção Gráfica</h1>
+
+  <div class="image-box">
+    <img id="infografico" src="3.png" alt="Infográfico">
+  </div>
+
+  <div class="buttons">
+    <button id="btnVoltar" onclick="voltar()" disabled>Voltar etapa</button>
+    <button id="btnPrincipal" onclick="proximo()">Iniciar</button>
+    <button onclick="reiniciar()">Reiniciar</button>
+
+    <footer>
+    <br><h2>Projeto feito para a matéria de Produção Gráfica (UNIP) - 2026</h2>
+</footer>
+  </div>
+</div>
+
+<script>
+const imagens = [
+  "3.png",
+  "4.png",
+  "5.png",
+  "6.png",
+  "7.png",
+  "8.png",
+  "9.png"
+];
+
+let etapaAtual = 0;
+
+const img = document.getElementById("infografico");
+const btnPrincipal = document.getElementById("btnPrincipal");
+const btnVoltar = document.getElementById("btnVoltar");
+
+function atualizarImagem() {
+  img.style.opacity = 0;
+
+  setTimeout(() => {
+    img.src = imagens[etapaAtual];
+    img.style.opacity = 1;
+  }, 200);
+
+  btnVoltar.disabled = etapaAtual === 0;
+
+  if (etapaAtual === 0) {
+    btnPrincipal.textContent = "Iniciar";
+  } else if (etapaAtual === imagens.length - 1) {
+    btnPrincipal.textContent = "Concluído";
+  } else {
+    btnPrincipal.textContent = "Próxima etapa";
+  }
+}
+
+function proximo() {
+  if (etapaAtual < imagens.length - 1) {
+    etapaAtual++;
+    atualizarImagem();
+  }
+}
+
+function voltar() {
+  if (etapaAtual > 0) {
+    etapaAtual--;
+    atualizarImagem();
+  }
+}
+
+function reiniciar() {
+  etapaAtual = 0;
+  atualizarImagem();
+}
+</script>
+
+</body>
+</html>
